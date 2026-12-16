@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拾页 Desktop — 网页与 H5 游戏无损抓取桌面端</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --primary: #2563eb;
+      --primary-hi: #3b82f6;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -10%, rgba(37, 99, 235, 0.25), transparent 60%),
+        radial-gradient(760px 460px at 85% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: .18s ease;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--border-hi);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.42);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .primary-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(56, 189, 248, 0.45);
+    }
+    .cta-meta {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .card.highlight {
+      border-color: var(--border-hi);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 16px 40px rgba(2, 6, 23, 0.5);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .os-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .dl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: .16s ease;
+    }
+    .dl-btn:hover {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: var(--border-hi);
+      transform: translateY(-1px);
+    }
+    .dl-name { font-weight: 600; font-size: 14px; }
+    .dl-sub { font-size: 12px; color: var(--muted); }
+    .dl-size {
+      font-size: 12px;
+      color: #7dd3fc;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .install-box {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(14, 116, 144, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12px;
+      color: #e0f2fe;
+    }
+    .install-box strong { color: #7dd3fc; }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #020617;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.24); }
+
+    .hotfix-card {
+      margin-bottom: 28px;
+    }
+    .hotfix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .kv {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kv-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kv-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .changelog-card {
+      margin-bottom: 28px;
+    }
+    .cl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cl-item {
+      background: rgba(2, 6, 23, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .cl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .cl-ver {
+      font-weight: 700;
+      font-size: 15px;
+      color: #7dd3fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .cl-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cl-ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    .cl-ul li { margin: 4px 0; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .feat {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .feat h3 { font-size: 15px; margin-bottom: 6px; color: #e2e8f0; }
+    .feat p { font-size: 13px; color: var(--muted); }
+
+    .disclaimer-card {
+      margin-bottom: 28px;
+      background: rgba(120, 53, 15, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .disclaimer-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+    .disclaimer-list {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+    .disclaimer-list li { margin: 3px 0; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    footer a { color: #7dd3fc; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="拾页图标">
+        <div>
+          <div class="brand-title">拾页 Desktop</div>
+          <div class="brand-sub">无损网页 / H5 游戏抓取与热更新桌面端</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="#hotfix">热更服务</a>
+        <a class="nav-link" href="#changelog">更新日志</a>
+        <a class="nav-link" href="https://github.com/snippetor/shiye-releases/releases" target="_blank" rel="noreferrer">全部版本</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">
+        <span class="dot"></span>
+        <span id="versionBadge">正在获取最新版本...</span>
+      </div>
+      <h1>原目录无损抓取，多窗并行自动试玩</h1>
+      <p>
+        内嵌 Chromium 桌面工作台：保留原始站点目录结构、WebGL2 硬件 ASTC 自动转 PNG、
+        支持 agy &amp; GPT CLI 自动试玩录模板、多窗口脚本并行抓取，并内置静默热更新。
+      </p>
+      <a id="primaryCta" class="primary-cta" href="https://github.com/snippetor/shiye-releases/releases/latest">
+        立即下载最新版本
+      </a>
+      <div id="ctaMeta" class="cta-meta">支持 macOS (Apple Silicon / Intel) 与 Windows (x64)</div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card" id="macCard">
+        <div class="card-head">
+          <div class="os-title">🍎 macOS 版本</div>
+          <span class="badge" id="macBadge" hidden>推荐当前系统</span>
+        </div>
+        <div class="install-box">
+          <strong>⚡ 推荐：终端一行免弹窗安装</strong>（自动识别 M 系列 / Intel 芯片，自动跳过“已损坏”隔离提示并启动）：
+          <div class="cmd-row">
+            <code id="macInstallCmd">curl -fsSL https://snippetor.github.io/shiye-releases/install-mac.sh | bash</code>
+            <button class="copy-btn" type="button" data-copy="macInstallCmd">复制命令</button>
+          </div>
+        </div>
+        <div class="dl-list">
+          <a class="dl-btn" id="dlMacArm" href="https://github.com/snippetor/shiye-releases/releases/latest">
+            <div>
+              <div class="dl-name">Apple Silicon (M1 / M2 / M3 / M4)</div>
+              <div class="dl-sub" id="macArmFile">DMG 安装镜像 · arm64</div>
+            </div>
+            <span class="dl-size" id="macArmSize">下载 →</span>
+          </a>
+          <a class="dl-btn" id="dlMacX64" href="https://github.com/snippetor/shiye-releases/releases/latest">
+            <div>
+              <div class="dl-name">Intel 处理器 (x64)</div>
+              <div class="dl-sub" id="macX64File">DMG 安装镜像 · x64</div>
+            </div>
+            <span class="dl-size" id="macX64Size">下载 →</span>
+          </a>
+        </div>
+        <div class="tip-box">
+          首次打开如 macOS 提示“无法验证开发者”或“已损坏”，拖入“应用程序”后在终端执行一次即可：
+          <div class="cmd-row">
+            <code id="macCmd">xattr -cr /Applications/拾页.app</code>
+            <button class="copy-btn" type="button" data-copy="macCmd">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="winCard">
+        <div class="card-head">
+          <div class="os-title">🪟 Windows 版本</div>
+          <span class="badge" id="winBadge" hidden>推荐当前系统</span>
+        </div>
+        <div class="dl-list">
+          <a class="dl-btn" id="dlWinSetup" href="https://github.com/snippetor/shiye-releases/releases/latest">
+            <div>
+              <div class="dl-name">Windows 安装版 (x64 Setup)</div>
+              <div class="dl-sub" id="winSetupFile">标准安装向导 · 可选安装目录</div>
+            </div>
+            <span class="dl-size" id="winSetupSize">下载 →</span>
+          </a>
+          <a class="dl-btn" id="dlWinPortable" href="https://github.com/snippetor/shiye-releases/releases/latest">
+            <div>
+              <div class="dl-name">Windows 便携免安装版 (Portable)</div>
+              <div class="dl-sub" id="winPortableFile">绿色单文件 · 双击直接运行</div>
+            </div>
+            <span class="dl-size" id="winPortableSize">下载 →</span>
+          </a>
+        </div>
+        <div class="tip-box">
+          支持 Windows 10 / 11 (64 位)。若 SmartScreen 弹窗提示，点击“更多信息 → 仍要运行”即可；内置自动热更无需管理员权限。
+        </div>
+      </div>
+    </section>
+
+    <section class="card hotfix-card" id="hotfix">
+      <div class="card-head">
+        <div class="os-title">⚡ 在线热更新服务（已内置默认配置）</div>
+        <span class="badge" id="hotfixStatus">在线</span>
+      </div>
+      <p style="font-size:13px; color:var(--muted);">
+        桌面端已默认绑定以下 HTTPS 热更地址，后续功能更新与修复会自动在后台静默下载增量包（仅 ~60KB），重启应用即时生效，支持一键回滚。
+      </p>
+      <div class="cmd-row">
+        <code id="updateEndpoint">https://snippetor.github.io/shiye-releases/updates/latest.json</code>
+        <button class="copy-btn" type="button" data-copy="updateEndpoint">复制地址</button>
+      </div>
+      <div class="hotfix-grid">
+        <div class="kv">
+          <div class="kv-label">最新热更版本</div>
+          <div class="kv-val" id="hfVersion">检测中...</div>
+        </div>
+        <div class="kv">
+          <div class="kv-label">发布时间</div>
+          <div class="kv-val" id="hfTime">--</div>
+        </div>
+        <div class="kv">
+          <div class="kv-label">校验 SHA-256</div>
+          <div class="kv-val" id="hfSha">--</div>
+        </div>
+        <div class="kv">
+          <div class="kv-label">更新说明</div>
+          <div class="kv-val" id="hfNotes" style="font-family:inherit;font-weight:500;">--</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card changelog-card" id="changelog">
+      <div class="card-head">
+        <div class="os-title">📋 更新日志 (Changelog)</div>
+        <span class="badge" id="clCount">--</span>
+      </div>
+      <div id="clList" class="cl-list">
+        <div style="font-size:13px;color:var(--muted);">正在加载更新日志...</div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <h3>🗂️ 原始目录无损抓包</h3>
+        <p>内置 CDP Fetch 响应拦截，避免二进制资源 UTF-8 损毁；同网址自动合并去重至单目录。</p>
+      </div>
+      <div class="feat">
+        <h3>🖼️ ASTC 硬件转 PNG</h3>
+        <p>利用内嵌 WebGL2 GPU 自动将 .astc 纹理无损转码为 PNG，其他资源原样直下。</p>
+      </div>
+      <div class="feat">
+        <h3>🤖 AI 试玩 &amp; 多窗模板</h3>
+        <p>支持 agy CLI 与 GPT CLI 低成本高速自动试玩，也可手动不限时录制模板并多窗口并行执行。</p>
+      </div>
+      <div class="feat">
+        <h3>📦 一键双模式导出 ZIP</h3>
+        <p>支持单条历史记录“导出素材 ZIP”（图/音/Spine + assets.json）或“导出全部 ZIP”（含代码与全资源）。</p>
+      </div>
+    </section>
+
+    <section class="disclaimer-card" id="disclaimer">
+      <div class="disclaimer-title">⚠️ 免责声明（仅供学习与技术研究使用）</div>
+      <ul class="disclaimer-list">
+        <li>本工具（拾页 Desktop）仅限用于 <strong>前端工程学习、网页加载性能分析、自动化测试与个人技术研究</strong>，严禁用于任何商业用途、侵犯他人知识产权或违反目标网站服务条款的行为。</li>
+        <li>使用本工具分析或保存的任何网页资源（包括但不限于图片、音频、动画、脚本等），其版权均归原权利人所有；请在获得合法授权的范围内使用，并于学习研究结束后及时删除相关缓存与导出文件。</li>
+        <li>使用者需自行遵守所在国家及地区的法律法规，因违规使用本工具所产生的任何法律责任或纠纷均由使用者自行承担，开发者不承担任何直接或连带责任。</li>
+      </ul>
+    </section>
+
+    <footer>
+      拾页 Desktop · Hosted on GitHub Pages &amp; GitHub Releases ·
+      <a href="./updates/latest.json" target="_blank" rel="noreferrer">热更清单 JSON</a> ·
+      <a href="https://github.com/snippetor/shiye-releases/releases" target="_blank" rel="noreferrer">历史发布</a>
+    </footer>
+  </div>
+
+  <script>
+    const REPO = 'snippetor/shiye-releases';
+    const RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
+    const HOTFIX_JSON = './updates/latest.json';
+
+    function fmtSize(bytes) {
+      if (!bytes) return '下载 →';
+      return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+    }
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || '';
+      const plat = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
+      if (/win/.test(plat) || /windows/i.test(ua)) return 'win';
+      if (/mac/.test(plat) || /mac os/i.test(ua)) return 'mac';
+      return 'other';
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const orig = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => btn.textContent = orig, 1500);
+        } catch {}
+      });
+    });
+
+    // Update endpoints reflect current hosted URL cleanly
+    const endpointUrl = new URL('./updates/latest.json', window.location.href).href;
+    document.getElementById('updateEndpoint').textContent = endpointUrl;
+    const installScriptUrl = new URL('./install-mac.sh', window.location.href).href;
+    document.getElementById('macInstallCmd').textContent = `curl -fsSL ${installScriptUrl} | bash`;
+
+    const platform = detectPlatform();
+    if (platform === 'mac') {
+      document.getElementById('macCard').classList.add('highlight');
+      document.getElementById('macBadge').hidden = false;
+    } else if (platform === 'win') {
+      document.getElementById('winCard').classList.add('highlight');
+      document.getElementById('winBadge').hidden = false;
+    }
+
+    async function loadHotfix() {
+      try {
+        const res = await fetch(HOTFIX_JSON + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        document.getElementById('hfVersion').textContent = 'v' + (data.version || '--');
+        document.getElementById('hfTime').textContent = data.releasedAt
+          ? new Date(data.releasedAt).toLocaleString('zh-CN')
+          : '--';
+        document.getElementById('hfSha').textContent = data.sha256 ? data.sha256.slice(0, 16) + '…' : '--';
+        document.getElementById('hfNotes').textContent = data.notes || '常规更新';
+        document.getElementById('hotfixStatus').textContent = `运行中 · v${data.version}`;
+        renderChangelog(data.changelog || []);
+      } catch {
+        document.getElementById('hfVersion').textContent = '待首次发布';
+        document.getElementById('hotfixStatus').textContent = '待初始化';
+        renderChangelog([]);
+      }
+    }
+
+    function renderChangelog(entries) {
+      const el = document.getElementById('clList');
+      const count = document.getElementById('clCount');
+      if (!entries.length) {
+        count.textContent = '0 个版本';
+        el.innerHTML = '<div style="font-size:13px;color:var(--muted);">暂无更新记录</div>';
+        return;
+      }
+      count.textContent = `最近 ${entries.length} 个版本`;
+      el.replaceChildren();
+      for (const item of entries) {
+        const box = document.createElement('div');
+        box.className = 'cl-item';
+        const head = document.createElement('div');
+        head.className = 'cl-head';
+        const ver = document.createElement('span');
+        ver.className = 'cl-ver';
+        ver.textContent = 'v' + item.version;
+        const date = document.createElement('span');
+        date.className = 'cl-date';
+        date.textContent = item.date || '';
+        head.append(ver, date);
+        const ul = document.createElement('ul');
+        ul.className = 'cl-ul';
+        for (const line of item.items || []) {
+          const li = document.createElement('li');
+          li.textContent = line;
+          ul.append(li);
+        }
+        box.append(head, ul);
+        el.append(box);
+      }
+    }
+
+    async function loadRelease() {
+      try {
+        const res = await fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rel = await res.json();
+        const tag = rel.tag_name || 'v2.0.0';
+        const assets = rel.assets || [];
+
+        const findAsset = re => assets.find(a => re.test(a.name));
+        const macArm = findAsset(/mac-arm64\.dmg$/i);
+        const macX64 = findAsset(/mac-x64\.dmg$/i);
+        const winSetup = findAsset(/win-x64-setup\.exe$/i);
+        const winPortable = findAsset(/win-x64-portable\.exe$/i);
+
+        document.getElementById('versionBadge').textContent = `最新桌面版 ${tag} · 支持自动热更`;
+
+        const bind = (linkId, fileId, sizeId, asset) => {
+          if (!asset) return;
+          const a = document.getElementById(linkId);
+          a.href = asset.browser_download_url;
+          document.getElementById(fileId).textContent = asset.name;
+          document.getElementById(sizeId).textContent = fmtSize(asset.size);
+        };
+        bind('dlMacArm', 'macArmFile', 'macArmSize', macArm);
+        bind('dlMacX64', 'macX64File', 'macX64Size', macX64);
+        bind('dlWinSetup', 'winSetupFile', 'winSetupSize', winSetup);
+        bind('dlWinPortable', 'winPortableFile', 'winPortableSize', winPortable);
+
+        const cta = document.getElementById('primaryCta');
+        const meta = document.getElementById('ctaMeta');
+        if (platform === 'win' && winSetup) {
+          cta.href = winSetup.browser_download_url;
+          cta.textContent = `下载 Windows 安装版 (${tag})`;
+          meta.textContent = `${winSetup.name} · ${fmtSize(winSetup.size)}`;
+        } else if (platform === 'mac' && macArm) {
+          cta.href = macArm.browser_download_url;
+          cta.textContent = `下载 macOS Apple Silicon 版 (${tag})`;
+          meta.textContent = `${macArm.name} · ${fmtSize(macArm.size)}（Intel 芯片请在下方选择 x64）`;
+        } else {
+          cta.href = rel.html_url || `https://github.com/${REPO}/releases/latest`;
+          cta.textContent = `前往下载 ${tag}`;
+        }
+      } catch {
+        document.getElementById('versionBadge').textContent = '桌面版构建发布中，请稍候刷新';
+      }
+    }
+
+    loadHotfix();
+    loadRelease();
+  </script>
+</body>
+</html>

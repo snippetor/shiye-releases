@@ -1,0 +1,80 @@
+{
+  "version": "2.1.3",
+  "notes": "移除废弃的 Chrome 扩展目录（extension/）、拾页Chrome扩展.zip 与 tab-session.js，精简打包体积；导出可运行前端 ZIP（start.mjs）内置自动检测 macOS/Windows 系统代理与 HTTP CONNECT 隧道，支持多域名重写与 CDN 路径后缀回退，补全 macOS .command 启动脚本 PATH 查找；修复本地开发模式被热更缓存覆盖的问题，优化离线模拟模式入口自动回退、OPTIONS 204 响应与离线 WebSocket 回放垫片",
+  "bundleUrl": "shiye-v2.1.3.tar.gz",
+  "sha256": "8ed2b8ba7057b9b85aadb39042c9b4c029ef6e01eb79c4dc4e15ef776412ce80",
+  "releasedAt": "2026-12-16T11:19:22.947Z",
+  "changelog": [
+    {
+      "version": "2.1.3",
+      "date": "2026-12-16",
+      "items": [
+        "移除废弃的 Chrome 扩展目录（extension/）、拾页Chrome扩展.zip 与 tab-session.js，精简打包体积",
+        "导出可运行前端 ZIP（start.mjs）内置自动检测 macOS/Windows 系统代理与 HTTP CONNECT 隧道，支持多域名重写与 CDN 路径后缀回退，补全 macOS .command 启动脚本 PATH 查找",
+        "修复本地开发模式被热更缓存覆盖的问题，优化离线模拟模式入口自动回退、OPTIONS 204 响应与离线 WebSocket 回放垫片"
+      ]
+    },
+    {
+      "version": "2.1.2",
+      "date": "2026-12-16",
+      "items": [
+        "修复本地运行(原服) iframe 黑屏问题：原服透传改用 Electron net.request 手动保留 302 跳转，确保 iframe 正确获取最新 ssoKey 地址",
+        "新增响应头多行值清洗（sanitizeHeaders），彻底解决 CDP 录制到的多行响应头导致本地运行与导出项目响应异常的问题"
+      ]
+    },
+    {
+      "version": "2.1.1",
+      "date": "2026-12-16",
+      "items": [
+        "修复混合模式本地运行缓存 302 跳转导致一次性 ssoKey 过期报 S3/断线的问题（3xx 跳转始终透传原服签发新令牌）",
+        "修复混合模式下非 GET 请求预读导致二进制 Protobuf 请求体可能受损的问题，改为零拷贝直通原服",
+        "修复 XHR 加载的游戏静态资源（.astc/.mp3/.json/.cconb）未命中本地磁盘的问题，同时优化导出前端包多域名 Referer 与 Location 跳转重写"
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-16",
+      "items": [
+        "新增桌面端原生本地运行器：支持「本地运行(原服)」（静态走本地、API/WS 透传原服）与「离线模拟」（纯离线 Mock 回放），无需外部 Playwright",
+        "新增「导出可运行 ZIP」：导出独立零依赖前端项目压缩包（含 public/、mock-api/、start.mjs 与 Mac/Win 双击启动脚本），支持连原服代理与纯离线两种启动方式",
+        "纯 JS ZIP 导出支持自动保留 macOS .command 启动脚本可执行权限（755）"
+      ]
+    },
+    {
+      "version": "2.0.3",
+      "date": "2026-12-16",
+      "items": [
+        "发布页与 GitHub Release 模板增加免责声明（仅供学习与技术研究用途）"
+      ]
+    },
+    {
+      "version": "2.0.2",
+      "date": "2026-12-16",
+      "items": [
+        "新增 macOS 终端一行免弹窗安装脚本（install-mac.sh），自动识别芯片并跳过“已损坏”隔离提示",
+        "打包流程新增 macOS 自动 ad-hoc 签名（afterPack），提升后续 DMG 兼容性",
+        "下载页 macOS 卡片新增一键复制免弹窗安装命令"
+      ]
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-16",
+      "items": [
+        "新增 `CHANGELOG.md` 更新日志体系，GitHub Pages 下载页与桌面端热更面板均支持展示各版本更新记录。",
+        "新增 `npm run release:bump` 一键升版与写日志脚本，CI 发布与热更自动读取对应版本日志。",
+        "优化设置面板默认热更地址占位提示。"
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-16",
+      "items": [
+        "发布拾页 Desktop 跨平台桌面端，提供 macOS（Apple Silicon / Intel）与 Windows（安装版 / 便携版）双平台安装包。",
+        "内置无损 CDP Fetch 抓包、原始站点目录结构存储与同网址自动合并去重。",
+        "内置 WebGL2 硬件 ASTC 自动转 PNG，支持单条历史记录一键导出素材 ZIP（含 `assets.json`）与全部内容 ZIP（含代码与全资源）。",
+        "支持 agy CLI 与 GPT CLI（codex）低成本高速 AI 试玩，以及不限时手动录制模板与多窗口并行脚本抓取。",
+        "接入 GitHub Pages HTTPS 在线热更新服务，支持后台静默拉取、重启切换与异常自动回滚。"
+      ]
+    }
+  ]
+}
